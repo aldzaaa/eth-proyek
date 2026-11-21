@@ -54,7 +54,7 @@ Dokumen ini berisi spesifikasi seluruh rute API dan kontrak streaming event *rea
 
 #### `GET /api/challenges`
 - **Tujuan:** Mengambil daftar seluruh soal publik (atau semua soal termasuk private jika user adalah Admin).
-- **Karakteristik Keamanan:** Field `flag` disembunyikan untuk peserta reguler (`undefined`).
+- **Karakteristik Keamanan:** Field `flag` tidak dikirim oleh endpoint ini, termasuk untuk admin. Admin melihat flag melalui `/api/admin/challenges`.
 - **Response (200 OK):**
   ```json
   {
@@ -204,8 +204,9 @@ Dokumen ini berisi spesifikasi seluruh rute API dan kontrak streaming event *rea
 | Endpoint | Method | Fungsi & Payload |
 |---|---|---|
 | `/api/admin/challenges` | `GET` | Mengambil seluruh soal lengkap dengan field `flag`. |
-| `/api/admin/challenges` | `POST / PUT` | Membuat atau memperbarui soal, flag, hints, attachments, dan visibilitas private. |
-| `/api/admin/challenges?id={id}` | `DELETE` | Menghapus challenge beserta seluruh solve dan hints terkait. |
+| `/api/admin/challenges` | `POST / PUT` | Membuat atau memperbarui soal, flag, hints, dan attachments. |
+| `/api/admin/challenges` | `PATCH` | Mengubah status privat/publik tanpa mengubah isi soal. |
+| `/api/admin/challenges?id={id}` | `DELETE` | Menghapus soal hanya jika belum ada solve, submisi, atau hint yang dibuka. |
 | `/api/admin/categories` | `GET / POST / PUT` | Manajemen kategori soal. |
 | `/api/admin/categories?id={id}` | `DELETE` | Menghapus kategori (diblokir jika masih ada soal yang memakainya). |
 | `/api/admin/users` | `GET / POST / PUT` | Manajemen peserta, ubah password admin, ganti poin individu, toggle ban, reset progress. |
