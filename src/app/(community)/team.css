@@ -1,0 +1,560 @@
+.community .team {
+  --nav-top: 75px;
+  --gutter: clamp(16px, 2vw, 32px);
+  background: #030303;
+}
+.team .year-cover,
+.team .division-cover,
+.team .team-photo {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #101010;
+}
+.team .year-cover {
+  background: #030303;
+}
+.team .year-cover img.year-cover-image {
+  left: auto !important;
+  width: min(51%, 790px) !important;
+  right: max(0px, calc(50% - 730px)) !important;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 17%,
+    #000 93%,
+    transparent
+  );
+  object-fit: cover;
+  object-position: 50% 57%;
+  filter: grayscale(1) contrast(1.07) brightness(1.38);
+  z-index: -2;
+}
+.team .year-cover:after,
+.team .division-cover:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, #030303 42%, transparent 67%),
+    linear-gradient(0deg, #030303 0%, transparent 19%);
+}
+.community .year-inner {
+  min-height: clamp(600px, 52vw, 820px);
+  padding-block: clamp(62px, 6vw, 98px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+}
+.year-inner small i {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 16px #fff9;
+}
+.community .year-inner h1 {
+  font:
+    700 clamp(4rem, 8.1vw, 128px)/0.87 "Space Grotesk Variable",
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.075em;
+  margin: 36px 0;
+}
+.community .year-inner h1 em {
+  font-style: normal;
+  color: #aaa;
+}
+.team .year-stats,
+.team .photo-credit,
+.team .team-nav span,
+.team .year-start {
+  font: 500 12px/1.6 var(--font-geist-mono);
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+.team .year-stats {
+  display: flex;
+  gap: 18px;
+  color: #ccc;
+}
+.team .year-stats span + span {
+  border-left: 1px solid #555;
+  padding-left: 18px;
+}
+.team .year-start {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 42px;
+  border-bottom: 1px solid #777;
+  padding: 8px 0;
+}
+.team .photo-credit {
+  position: absolute;
+  bottom: 30px;
+  right: 6%;
+  color: #ddd;
+  font-size: 10px;
+}
+.team .team-nav {
+  position: sticky;
+  top: var(--nav-top);
+  z-index: 10;
+  background: #050505f5;
+  backdrop-filter: blur(14px);
+  border-block: 1px solid #2b2b2b;
+}
+.team .team-nav > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.community .team-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  color: #aaa;
+  font-weight: 600;
+  font-size: clamp(0.9rem, 1.25vw, 1.12rem);
+  border-bottom: 2px solid transparent;
+}
+.team .team-nav span {
+  font-size: 11px;
+  color: #888;
+}
+.community .team-nav a:is(:hover, [aria-current]) {
+  color: white;
+  border-color: currentColor;
+}
+.community .team .team-section {
+  scroll-margin-top: calc(var(--nav-top) + 68px);
+  padding-top: clamp(32px, 5vw, 80px);
+}
+.team .division-cover {
+  display: flex;
+  align-items: end;
+  padding: clamp(20px, 3vw, 44px);
+  min-height: clamp(175px, 18vw, 280px);
+  margin-bottom: var(--gutter);
+  border-radius: 6px;
+  background: linear-gradient(110deg, #111, #1c1c1c);
+  border: 1px solid #292929;
+}
+.team .emblem {
+  position: absolute;
+  z-index: -2;
+  width: 65%;
+  height: 140%;
+  right: -6%;
+  top: -20%;
+  color: #ffffffa6;
+}
+.team .division-cover:after {
+  background: linear-gradient(95deg, #101010 10%, #111b 40%, transparent 87%);
+}
+.team .division-cover.with-group {
+  min-height: clamp(300px, 42vw, 650px);
+}
+.team .division-cover.with-group:after {
+  background: linear-gradient(0deg, #000e, transparent 63%);
+}
+.team .division-cover img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: grayscale(1);
+  transition: filter 0.6s;
+}
+.team .division-cover:hover img {
+  filter: none;
+}
+.community .team .division-cover h2 {
+  font-size: clamp(2.4rem, 5.3vw, 5.6rem);
+  margin: 12px 0 0;
+  max-width: none;
+  line-height: 1;
+}
+.team .team-section ul {
+  display: grid;
+  list-style: none;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0;
+  gap: calc(var(--gutter) + 10px) var(--gutter);
+}
+.team #BPH ul {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.team #DNS ul {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.team-section li button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+}
+.team .team-photo {
+  aspect-ratio: 4/5;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 75% 20%, #303030, transparent 75%), #0e0e0e;
+  border: 1px solid #292929;
+}
+.team-photo img {
+  object-fit: cover;
+  object-position: center 32%;
+}
+.team-section .team-photo img {
+  filter: grayscale(1) brightness(0.9);
+  transition:
+    filter 0.55s,
+    transform 0.7s;
+}
+.team .team-photo span {
+  font:
+    600 clamp(3rem, 6.5vw, 7rem)/1 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.085em;
+  background: linear-gradient(160deg, #eee, #737373);
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.6s;
+}
+.team .team-photo:before,
+.team .team-photo:after {
+  content: "";
+  width: 16px;
+  height: 16px;
+  position: absolute;
+  color: #777;
+  z-index: -1;
+}
+.team .team-photo:before {
+  left: 16px;
+  top: 16px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.team .team-photo:after {
+  right: 16px;
+  bottom: 16px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+.team .card-info {
+  display: block;
+  margin: 18px 0 0;
+  transition: transform 0.35s;
+}
+.community .team .card-info small {
+  font-size: 11px;
+}
+.team .card-info strong {
+  display: block;
+  font:
+    600 clamp(1.15rem, 1.8vw, 1.9rem)/1.14 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  margin-top: 7px;
+}
+.team .regular button {
+  display: flex;
+  flex-direction: column;
+}
+.team .regular .team-photo {
+  width: 100%;
+}
+.team .card-arrow {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background: #080808aa;
+  color: white;
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 50%;
+  transition: transform 0.35s;
+}
+.team .lead .team-photo {
+  aspect-ratio: 4/5;
+}
+.team .lead .team-photo span {
+  font-size: clamp(5.5rem, 14vw, 14rem);
+  margin-bottom: 15%;
+}
+.team .lead .card-info {
+  position: absolute;
+  bottom: 0;
+  inset-inline: 0;
+  padding: 26% 6% 7%;
+  background: linear-gradient(0deg, #000e, transparent);
+  border-radius: 5px;
+}
+.team .lead .card-info strong {
+  font-size: clamp(2rem, 3.8vw, 4rem);
+  max-width: 13ch;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.team .officer button {
+  display: flex;
+  align-items: center;
+  border-block: 1px solid #333;
+  gap: 5%;
+  padding: 18px 0;
+}
+.team .officer .team-photo {
+  width: 24%;
+  flex: none;
+}
+.team .officer .team-photo span {
+  font-size: clamp(1.6rem, 3.5vw, 3.5rem);
+}
+.team .officer .card-info {
+  margin: 0;
+}
+.team .officer .card-arrow {
+  position: static;
+  margin-left: auto;
+  flex: none;
+}
+.team-section button:is(:hover, :focus-visible) .team-photo img {
+  filter: none;
+  transform: scale(1.05);
+}
+.team-section button:is(:hover, :focus-visible) .team-photo span {
+  transform: scale(1.06);
+}
+.team-section button:is(:hover, :focus-visible) .card-info {
+  transform: translateY(-5px);
+}
+.team-section button:is(:hover, :focus-visible) .card-arrow {
+  transform: translate(2px, -2px);
+  background: #fff;
+  color: black;
+}
+.team .team-end {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 48px;
+  border-top: 1px solid #333;
+  padding: 32px 0 64px;
+}
+.team .profile-dialog {
+  margin: auto;
+  width: min(92vw, 850px);
+  max-height: 90dvh;
+  background: #111;
+  border: 1px solid #393939;
+  color: white;
+  overscroll-behavior: contain;
+  border-radius: 6px;
+}
+.team .profile-dialog::backdrop {
+  background: #000c;
+  backdrop-filter: blur(6px);
+}
+body:has(.profile-dialog[open]) {
+  overflow: hidden;
+}
+.team .profile-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.team .profile-copy {
+  padding: 52px 8% 28px;
+}
+.community .team .profile-copy h2 {
+  font-size: clamp(2rem, 4vw, 3.3rem);
+  margin: 18px 0;
+  line-height: 1.04;
+}
+.team .profile-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-top: 1px solid #333;
+  margin-top: 26px;
+  padding-top: 18px;
+}
+.team .profile-inner button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #111;
+  border: 1px solid #555;
+}
+.team .profile-inner button:hover {
+  background: white;
+  color: black;
+}
+.team .close-profile {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .team .year-inner h1 {
+    animation: rise-in 0.65s ease-out both;
+  }
+  @supports (animation-timeline: view()) {
+    .team .team-section li {
+      animation: rise-in both linear;
+      animation-timeline: view();
+      animation-range: entry 0% entry 24%;
+    }
+  }
+}
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 900px) {
+  .team .team-section ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team .year-cover img.year-cover-image {
+    width: 57% !important;
+  }
+  .team .year-cover:after {
+    background:
+      linear-gradient(90deg, #030303 30%, transparent 72%),
+      linear-gradient(0deg, #030303, transparent 30%);
+  }
+}
+@media (max-width: 760px) {
+  .community .team {
+    --nav-top: 65px;
+    --gutter: 14px;
+  }
+  .community .year-inner {
+    min-height: clamp(570px, 82svh, 760px);
+    justify-content: end;
+    padding-block: 30px;
+  }
+  .team .year-cover img.year-cover-image {
+    width: min(100%, 47svh) !important;
+    height: 68% !important;
+    object-position: center 61%;
+    margin: 0 auto;
+    left: 0 !important;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+  .team .year-cover:after {
+    background: linear-gradient(
+      0deg,
+      #030303 8%,
+      #030303c9 32%,
+      transparent 54%
+    );
+  }
+  .community .year-inner h1 {
+    font-size: clamp(3.1rem, 13.4vw, 5.6rem);
+    margin: 18px 0;
+  }
+  .team .year-inner small,
+  .team .year-stats,
+  .team .year-start {
+    font-size: 10px;
+    color: #fff;
+  }
+  .team .year-start {
+    margin-top: 16px;
+  }
+  .team .photo-credit,
+  .team .team-nav span {
+    display: none;
+  }
+  .community .team-nav > div {
+    width: 96%;
+    grid-template-columns: 0.7fr 1.6fr 1.1fr 0.7fr;
+  }
+  .community .team-nav a {
+    min-height: 54px;
+    font-size: clamp(0.72rem, 3.3vw, 0.92rem);
+    white-space: nowrap;
+  }
+  .team #DNS ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .team .emblem {
+    width: 90%;
+    right: -25%;
+  }
+  .community .team .division-cover h2 {
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+  .team .team-section li.officer {
+    grid-column: 1/-1;
+  }
+  .team .lead .team-photo {
+    aspect-ratio: 3/4;
+  }
+  .team .lead .card-info strong {
+    font-size: clamp(1rem, 4.4vw, 1.9rem);
+    text-transform: none;
+  }
+  .team .lead .team-photo span {
+    font-size: 14vw;
+    margin-bottom: 24%;
+  }
+  .team .card-arrow {
+    width: 28px;
+    height: 28px;
+    top: 7px;
+    right: 7px;
+    padding: 5px;
+  }
+  .team .card-info strong {
+    font-size: clamp(1.05rem, 4.3vw, 1.45rem);
+  }
+  .community .team .card-info small {
+    font-size: 10px;
+  }
+  .team .profile-inner {
+    grid-template-columns: 1fr;
+  }
+  .team .profile-inner .team-photo {
+    width: 100%;
+    height: min(40dvh, 380px);
+    aspect-ratio: auto;
+  }
+  .team .profile-inner img {
+    object-fit: contain;
+  }
+  .team .profile-copy {
+    padding: 22px;
+  }
+  .community .team .profile-copy h2 {
+    margin: 8px 0;
+  }
+  .team .profile-pager {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}

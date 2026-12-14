@@ -1,10 +1,10 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
-import { Shield, Trophy, User, LogOut, Key, Sliders, Menu, X, Sun, Moon } from "lucide-react";
+import { Shield, Trophy, User, LogOut, Key, Sliders, Menu, X } from "lucide-react";
 import type { AuthUser } from "@/lib/types";
 
 interface NavbarProps {
@@ -20,45 +20,6 @@ export default function Navbar({
 }: NavbarProps) {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const switchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const [isDark, setIsDark] = useState<boolean>(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("eth0_theme");
-      return saved !== "light";
-    }
-    return true;
-  });
-
-  useEffect(() => {
-    if (isDark) {
-      document.documentElement.classList.add("dark");
-      document.documentElement.classList.remove("light");
-    } else {
-      document.documentElement.classList.remove("dark");
-      document.documentElement.classList.add("light");
-    }
-  }, [isDark]);
-
-  const toggleTheme = () => {
-    const nextDark = !isDark;
-    const root = document.documentElement;
-    if (switchTimer.current) clearTimeout(switchTimer.current);
-    root.classList.add("theme-switching");
-    if (nextDark) {
-      root.classList.add("dark");
-      root.classList.remove("light");
-    } else {
-      root.classList.remove("dark");
-      root.classList.add("light");
-    }
-    setIsDark(nextDark);
-    localStorage.setItem("eth0_theme", nextDark ? "dark" : "light");
-    switchTimer.current = setTimeout(() => {
-      root.classList.remove("theme-switching");
-      switchTimer.current = null;
-    }, 300);
-  };
-
   return (
     <header className="sticky top-0 z-40 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-black/90 backdrop-blur-md">
       <div className="mx-auto flex h-14 sm:h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -120,18 +81,6 @@ export default function Navbar({
         </div>
 
         <div className="flex items-center gap-1.5 sm:gap-2">
-          {/* Theme Switcher Button */}
-          <button
-            onClick={toggleTheme}
-            title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-zinc-300 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-950 text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-700 transition-all duration-300"
-            aria-label="Toggle Theme"
-          >
-            <div className="transform transition-transform duration-300 rotate-0 dark:rotate-180 flex items-center justify-center">
-              {isDark ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-zinc-700" />}
-            </div>
-          </button>
-
           {/* Desktop User Section */}
           {user ? (
             <div className="hidden md:flex items-center gap-1.5 sm:gap-2">

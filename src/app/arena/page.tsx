@@ -98,7 +98,7 @@ export default function Home() {
         return res.json();
       })
       .then((data) => {
-        setEventData(data);
+        if(data.configured===false){setEventStatus("unavailable");return;} setEventData(data);
         setEventStatus("ready");
         if (data.serverTime) {
           const offset = new Date(data.serverTime).getTime() - Date.now();
@@ -120,6 +120,7 @@ export default function Home() {
 
   const handleLoginSuccess = (loggedInUser: AuthUser) => {
     setUser(loggedInUser);
+    if(loggedInUser.editorRole){router.push("/admin/community");return;}
     if (loggedInUser.isAdmin) {
       router.push("/admin");
     } else {
@@ -148,7 +149,7 @@ export default function Home() {
         onLogoutClick={handleLogout}
       />
 
-      <main className="flex-1">
+      <main className="flex-1"><div className="flex justify-center gap-6 py-3 text-sm font-medium"><Link href="/">← Komunitas</Link><Link href="/ctf">Panduan CTF</Link><Link href="/anggota">Profil peserta</Link></div>
 
         <section className="relative border-b border-zinc-200 dark:border-zinc-800 bg-grid-pattern pt-10 pb-16 sm:pt-16 sm:pb-24">
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-96 bg-radial-gradient pointer-events-none" />
@@ -242,11 +243,11 @@ export default function Home() {
                 <div className="space-y-2.5">
                   {user ? (
                     <Link
-                      href={user.isAdmin ? "/admin" : "/challenges"}
+                      href={user.editorRole?"/admin/community":user.isAdmin ? "/admin" : "/challenges"}
                       className="flex w-full items-center justify-center gap-2 rounded bg-emerald-500 px-5 py-3 font-mono-tech text-sm font-bold text-black hover:bg-emerald-400 transition-colors"
                     >
                       <Shield className="h-4 w-4" />
-                      <span>{user.isAdmin ? "BUKA ADMIN" : "LIHAT SOAL"}</span>
+                      <span>{user.editorRole?"REDAKSI":user.isAdmin ? "BUKA ADMIN" : "LIHAT SOAL"}</span>
                       <ArrowRight className="h-4 w-4" />
                     </Link>
                   ) : (

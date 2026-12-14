@@ -1,4 +1,5 @@
 export interface AuthUser {
+  editorRole?: string | null;
   id: string;
   username: string;
   isAdmin: boolean;

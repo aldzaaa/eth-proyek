@@ -166,8 +166,8 @@ function SwipeableToastCard({
         <div
           className={`h-full ${
             toast.isFirstBlood
-              ? "bg-rose-500 shadow-[0_0_8px_rgba(225,29,72,0.8)]"
-              : "bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]"
+              ? "bg-rose-500 shadow-[0_0_8px_rgba(220,220,220,0.8)]"
+              : "bg-emerald-500 shadow-[0_0_8px_rgba(220,220,220,0.8)]"
           }`}
           style={{
             width: progressActive ? "0%" : "100%",
@@ -231,7 +231,7 @@ export default function LiveSolveNotifier() {
                 particleCount: 90,
                 spread: 80,
                 origin: { y: 0.6 },
-                colors: ["#e11d48", "#be123c", "#881337", "#ffffff", "#fbbf24"],
+                colors: ["#eeeeee", "#cccccc", "#666666", "#ffffff", "#999999"],
                 disableForReducedMotion: true,
               });
               // Stage 2: Side splatter burst
@@ -241,14 +241,14 @@ export default function LiveSolveNotifier() {
                   angle: 60,
                   spread: 55,
                   origin: { x: 0 },
-                  colors: ["#e11d48", "#9f1239", "#fb7185"],
+                  colors: ["#eeeeee", "#777777", "#aaaaaa"],
                 });
                 confetti({
                   particleCount: 45,
                   angle: 120,
                   spread: 55,
                   origin: { x: 1 },
-                  colors: ["#e11d48", "#9f1239", "#fb7185"],
+                  colors: ["#eeeeee", "#777777", "#aaaaaa"],
                 });
               }, 200);
             });

@@ -40,7 +40,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "This account has been suspended" }, { status: 403 });
     }
 
-    const requiresPassword = user.isAdmin;
+    const requiresPassword = user.isAdmin || !!user.editorRole;
 
     if (requiresPassword) {
       if (!password) {
@@ -52,7 +52,7 @@ export async function POST(req: Request) {
       }
 
       const adminSecret = process.env.ADMIN_SECRET;
-      if (!adminSecret) {
+      if (!user.passwordHash && (!user.isAdmin || !adminSecret)) {
         return NextResponse.json({ error: "Internal server error" }, { status: 500 });
       }
       let isValid = false;
@@ -86,7 +86,7 @@ export async function POST(req: Request) {
         id: user.id,
         username: user.username,
         isAdmin: user.isAdmin,
-        points: user.points,
+        editorRole:user.editorRole, points: user.points,
         solvesCount: user.solvesCount,
       },
     });

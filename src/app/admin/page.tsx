@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import AdminSkeleton from "@/components/admin/AdminSkeleton";
 import ChallengeFormModal from "@/components/admin/ChallengeFormModal";
@@ -411,7 +412,7 @@ export default function AdminPage() {
         onLogoutClick={handleLogout}
       />
 
-      <main className="flex-1 py-6 sm:py-10">
+      <main className="flex-1 py-6 sm:py-10"><Link className="block mx-auto max-w-7xl px-6 mb-6 text-emerald-600" href="/admin/community">Kelola konten komunitas ↗</Link>
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-6">
 
           <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-zinc-200 dark:border-zinc-800 pb-5">

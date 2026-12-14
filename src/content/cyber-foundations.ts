@@ -1,0 +1,98 @@
+export const foundations = [
+  {
+    id: "tujuan",
+    goal: "Menentukan apa yang harus tetap rahasia, akurat, dan tersedia untuk setiap aset.",
+    first: "Mulai dari orang yang memakai data",
+    a: "Bayangkan kamu datang pukul tujuh pagi untuk membuka meja registrasi. Di laptop ada tiga berkas, yaitu poster seminar, daftar hadir, dan surat persetujuan pembicara. Ketiganya berupa dokumen, tetapi akibat kehilangan masing-masing berbeda. Poster boleh tersebar luas. Daftar hadir memuat data pribadi. Surat persetujuan perlu dijaga agar orang bisa memastikan versi mana yang sudah disepakati.",
+    b: "Saat menentukan prioritas, tanyakan siapa yang membutuhkan berkas itu, kapan mereka memerlukannya, dan keputusan apa yang akan mereka ambil. Jawaban untuk satu aset bisa berubah sepanjang hari. Jadwal yang belum disepakati sebaiknya hanya dibaca panitia. Setelah disahkan, jadwal perlu mudah ditemukan oleh seluruh peserta.",
+    second: "Ketika dua tujuan saling bertabrakan",
+    c: "Petugas mengusulkan menempel seluruh daftar peserta di pintu agar antrean cepat bergerak. Usul itu membantu ketersediaan informasi, tetapi membuka nama dan informasi kontak kepada pengunjung lain. Coba cari cara yang tetap mempercepat antrean sambil membatasi data yang terlihat. Misalnya, pisahkan antrean berdasarkan rentang nomor registrasi dan biarkan petugas memeriksa satu peserta setiap kali.",
+    d: "Gunakan rumus kalimat sederhana saat menjelaskan keputusanmu. Sebutkan siapa yang membutuhkan informasi, bagian data yang cukup untuk tugas itu, dan dampak jika informasi keliru. Jika jawabanmu hanya berbunyi “semua data harus aman”, kamu belum punya patokan untuk menilai apakah tindakanmu berhasil.",
+    solution:
+      "Rahasia — hanya petugas yang ditunjuk dapat melihat alamat email. Akurat — setiap nomor peserta merujuk pada satu nama yang sudah dikonfirmasi. Tersedia — petugas bisa memeriksa status kehadiran saat pintu dibuka, termasuk ketika koneksi bermasalah. Ketiganya bisa diuji dengan daftar rekaan.",
+  },
+  {
+    id: "risiko",
+    goal: "Menyusun catatan risiko yang memuat penyebab, akibat, tindakan, dan penanggung jawab.",
+    first: "Pisahkan kejadian dari akibatnya",
+    a: "Kalimat “seminar berisiko” terlalu luas untuk membantu tim. Bandingkan dengan kalimat ini. Karena daftar hadir hanya tersimpan di laptop koordinator, kerusakan laptop dapat menghentikan registrasi hingga salinan ditemukan. Kini tim tahu apa yang perlu dijaga dan di mana harus bertindak.",
+    b: "Perkirakan kemungkinan berdasarkan informasi yang kamu punya. Apakah laptop sering mati sendiri? Apakah ada perangkat pengganti? Jika belum tahu, catat ketidakpastian tersebut. Beri label rendah, sedang, atau tinggi beserta alasan. Label yang sama bisa berarti hal berbeda bagi dua orang sehingga alasan tertulis lebih berguna saat rapat.",
+    second: "Memilih tindakan yang masuk akal",
+    c: "Ada beberapa pilihan. Hentikan kegiatan yang tidak diperlukan, kurangi peluang atau dampak masalah, bagi tanggung jawab melalui kesepakatan, atau terima sisa risiko secara sadar. Jika pencetakan kartu membutuhkan data tambahan tanpa manfaat yang jelas, menghapus tahap pencetakan mungkin lebih sederhana daripada menjaga satu salinan lagi.",
+    d: "Setelah tindakan dipilih, nilai kembali apa yang masih bisa gagal. Cadangan di drive bersama membantu ketika laptop rusak, tetapi petugas tetap membutuhkan koneksi dan izin untuk membukanya. Risiko yang tersisa sesudah tindakan disebut risiko residual. Beri satu orang tanggung jawab untuk memeriksanya menjelang acara.",
+    solution:
+      "Daftar hadir berdampak tinggi karena antrean bisa berhenti. Poster berdampak rendah selama versi sah masih tersedia. Dahulukan daftar hadir. Koordinator registrasi menyiapkan salinan terbatas sehari sebelumnya dan meminta satu petugas mencoba pemulihan dengan data rekaan. Jika poster ternyata satu-satunya sumber petunjuk evakuasi, nilai dampaknya perlu ditinjau ulang.",
+  },
+  {
+    id: "privasi",
+    goal: "Menilai alasan pengumpulan data dan mengikuti perjalanannya sampai tidak dibutuhkan lagi.",
+    first: "Ikuti satu data dari awal sampai akhir",
+    a: "Ambil satu kolom, misalnya email. Peserta mengisinya pada formulir. Panitia memindahkan data ke lembar kerja, lalu mengirim daftar ke tim sertifikat. Seseorang mengunduh salinan untuk memperbaiki ejaan. Sekarang ada beberapa lokasi yang menyimpan informasi yang sama. Menghapus satu baris di formulir belum tentu mengubah salinan lainnya.",
+    b: "Di setiap perpindahan, tulis siapa yang menerima data, tujuan penggunaannya, dan kapan penerima selesai memakainya. Beri penjelasan yang mudah dipahami peserta sebelum mereka mengisi formulir. Bila ada permintaan baru, misalnya menggunakan daftar untuk promosi kegiatan lain, tinjau kembali tujuan awal dan kebijakan yang berlaku.",
+    second: "Data tanpa nama pun bisa mengungkap identitas",
+    c: "Laporan hanya memuat jurusan, angkatan, dan peran peserta. Kebetulan hanya ada satu mahasiswa angkatan tertentu dari jurusan tersebut yang menjadi pemateri. Orang yang mengenal acara dapat menebak identitasnya meskipun nama sudah dihapus. Pertimbangkan untuk menggabungkan kelompok kecil atau menghilangkan rincian yang tidak diperlukan.",
+    d: "Bedakan penggantian nama dengan kode dan penghilangan kemungkinan identifikasi. Jika panitia masih menyimpan tabel yang menghubungkan nomor registrasi dengan nama, catatan berkode masih bisa ditautkan ke seseorang. Simpan tabel penghubung secara terpisah dengan akses yang sesuai dan sepakati waktu peninjauannya.",
+    solution:
+      "Pertahankan nama untuk penulisan sertifikat dan email untuk pengiriman. Hapus ukuran kaus serta alamat rumah. Jika ada peserta yang hanya ingin menonton dan tidak memerlukan sertifikat, diskusikan apakah formulir khusus penerbitan sertifikat bisa dipisahkan dari akses menonton.",
+  },
+  {
+    id: "akses",
+    goal: "Menyusun izin berdasarkan tugas dan meninjau kembali izin setelah tugas selesai.",
+    first: "Tiga pertanyaan untuk satu tindakan",
+    a: "Saat seseorang meminta akses, periksa identitas peminta, tindakan yang dibutuhkan, dan objek yang akan dipakai. Permintaan “tolong beri akses Drive” perlu diperjelas. Mungkin orang itu hanya perlu membaca satu berkas agenda hari ini. Catat alasan dan masa berlaku agar keputusan mudah ditinjau saat anggota berganti.",
+    b: "Pisahkan izin membaca, menambahkan, mengubah, membagikan, dan menghapus bila layanan mendukungnya. Hak mengubah data bisa berdampak lebih luas daripada yang dibutuhkan. Jika petugas hanya mencatat hadir atau belum, pertimbangkan formulir pencatatan terpisah sehingga daftar induk tidak ikut berubah.",
+    second: "Peran berubah selama acara",
+    c: "Seorang desainer membantu registrasi selama dua jam. Koordinator bisa memberi akses sementara untuk tugas tambahan dan mencatat kapan akses itu berakhir. Menganggap setiap relawan selalu membutuhkan seluruh folder akan membuat izin terus bertambah dari satu kegiatan ke kegiatan berikutnya.",
+    d: "Periksa juga bagaimana berkas diterima. Satu dokumen mungkin dibagikan langsung, menjadi bagian folder bersama, atau terbuka melalui grup. Setelah pergantian petugas, pemilik folder perlu memastikan bahwa akses yang benar-benar berlaku sesuai daftar terkini. Sertakan salinan atau ekspor yang dikelola tim dalam pembahasan.",
+    solution:
+      "Desain membaca agenda tanpa akses daftar hadir. Registrasi membaca agenda dan mengubah status hadir. Koordinator menyetujui agenda dan meninjau rekap. Sesudah registrasi selesai, cabut izin edit sementara. Bila koreksi masih diperlukan, tunjuk satu pengelola dengan tenggat jelas.",
+  },
+  {
+    id: "akun",
+    goal: "Memahami peran kata sandi, faktor kedua, serta jalur pemulihan ketika perangkat hilang.",
+    first: "Kenali ketergantungan antar akun",
+    a: "Email kampus sering menerima pemberitahuan penting dan tautan pemulihan layanan lain. Saat menyusun prioritas, pikirkan berapa banyak kegiatan yang akan terganggu bila akses email hilang. Mulai dari akun yang menopang layanan lain, lalu lanjutkan ke penyimpanan berkas, komunikasi tim, dan aplikasi acara.",
+    b: "Pengelola kata sandi dapat membuat kombinasi unik untuk tiap layanan. Pilih pengelola yang sesuai kebijakan organisasi dan pahami cara memulihkan aksesnya. Jika menggunakan perangkat bersama, hindari menyimpan akun pribadi di profil browser yang dipakai bergantian.",
+    second: "Persetujuan masuk adalah keputusan",
+    c: "Ketika aplikasi meminta persetujuan masuk, berhenti sebentar. Apakah kamu baru memulai proses itu di perangkat yang kamu kenal? Jika tidak, tolak permintaan dan hubungi pengelola melalui kontak resmi. Jangan menyetujui berulang kali hanya agar notifikasi berhenti. Periksa pengaturan akun melalui aplikasi yang biasa kamu gunakan.",
+    d: "Pergantian ponsel juga perlu direncanakan. Selagi perangkat lama masih tersedia, baca panduan resmi tentang perpindahan faktor kedua dan metode cadangan. Pastikan metode pengganti berfungsi sebelum melepas perangkat lama. Simpan opsi pemulihan sesuai panduan penyedia di tempat yang hanya dapat dijangkau pemiliknya.",
+    solution:
+      "Contoh catatan pribadi cukup berbunyi “Email kampus — MFA aktif, metode pemulihan perlu diperiksa sebelum ganti HP.” Jika tidak punya akun yang bisa ditinjau, buat daftar pertanyaan untuk petugas TI menggunakan akun rekaan. Jangan menyerahkan tangkapan layar pengaturan akun sebagai bukti.",
+  },
+  {
+    id: "phishing",
+    goal: "Memeriksa permintaan mendesak lewat kanal terpisah dan menentukan respons sesuai tindakan yang sudah terjadi.",
+    first: "Baca tindakan yang diminta",
+    a: "Di tengah persiapan seminar, pesan yang menyebut nama kegiatan terasa meyakinkan. Alihkan perhatian dari tampilan pesan ke keputusan yang diminta. Apakah kamu diminta memindahkan pembayaran, memberikan kode, memasang aplikasi, atau membagikan data peserta? Semakin besar dampaknya, semakin penting pemeriksaan terpisah.",
+    b: "Bahasa yang rapi, logo yang tepat, dan nama orang yang kamu kenal tidak menjamin permintaan itu sah. Sebaliknya, salah ketik saja juga tidak membuktikan penipuan. Gunakan informasi yang bisa dikonfirmasi secara mandiri. Periksa pengumuman melalui portal yang biasa digunakan atau telepon nomor resmi yang sudah tercatat.",
+    second: "Bedakan tiga kondisi",
+    c: "Jika baru menerima pesan, hindari interaksi dan laporkan melalui fitur pelaporan atau pengelola kampus. Jika sudah membuka tautan, hentikan interaksi dan catat apakah ada unduhan atau informasi yang dimasukkan. Bila ada berkas yang sempat dijalankan pada perangkat organisasi, segera minta bantuan tim TI.",
+    d: "Jika kamu sempat menyerahkan informasi akun, ikuti prosedur pemulihan resmi dari perangkat tepercaya. Jelaskan kepada petugas jenis informasi yang mungkin terdampak tanpa mengirim rahasia itu lagi. Sampaikan fakta dengan tenang. Tim lebih mudah membantu ketika anggota merasa aman untuk melapor lebih awal.",
+    solution:
+      "Contoh pertanyaan melalui direktori kampus — “Pagi, sekitar pukul 09.20 saya menerima pemberitahuan verifikasi akun untuk seminar hari Jumat. Apakah bagian akademik sedang mengadakan verifikasi itu? Saya belum membuka lampirannya.” Pesan ini memuat waktu, konteks, dan tindakan yang sudah terjadi.",
+  },
+  {
+    id: "cadangan",
+    goal: "Membedakan pembaruan, sinkronisasi, dan cadangan serta membuktikan hasil pemulihan.",
+    first: "Kegagalan yang berbeda perlu perlindungan berbeda",
+    a: "Pembaruan membantu memperbaiki masalah perangkat lunak. Kunci layar membantu membatasi penggunaan perangkat yang ditinggalkan. Salinan cadangan membantu ketika data hilang atau rusak. Jika laptop tertinggal di ruang kelas, ketiga tindakan tadi punya peran berbeda. Salinan membuat pekerjaan bisa dilanjutkan, tetapi tidak membatasi siapa yang dapat membaca laptop yang hilang.",
+    b: "Sinkronisasi berguna untuk kerja bersama karena perubahan bisa muncul di beberapa perangkat. Justru karena itu, kesalahan edit juga bisa ikut tersebar. Riwayat versi dapat membantu bila versi lama masih ada dan bisa dipulihkan. Cari tahu batas waktu penyimpanan versi sebelum mengandalkannya untuk berkas penting.",
+    second: "Rancang uji pemulihan sederhana",
+    c: "Gunakan dokumen rekaan. Tulis jumlah baris, tanggal, dan satu ciri khusus versi yang hendak diuji. Pulihkan ke tempat terpisah agar dokumen kerja tidak tertimpa. Buka dengan aplikasi yang akan dipakai pada hari acara. Periksa beberapa isi, rumus, dan karakter khusus pada nama jika relevan.",
+    d: "Catat berapa lama proses berlangsung sejak petugas mulai mencari salinan sampai data siap digunakan. Waktu mencari orang yang memiliki izin juga termasuk. Jika hasilnya terlalu lama, perbaiki petunjuk dan pembagian peran terlebih dahulu. Ulangi uji setelah ada perubahan besar pada lokasi atau pemilik berkas.",
+    solution:
+      "Contoh hasil — Berkas latihan berisi tiga nama, kolom kehadiran, dan catatan versi B. Hasil pemulihan bisa dibuka, ketiga nama cocok, tetapi catatan menunjukkan versi A. Kesimpulannya, berkas terbaca namun belum memenuhi target versi. Perbarui cadangan latihan dan ulangi pemeriksaan.",
+  },
+  {
+    id: "insiden",
+    goal: "Menulis kronologi yang memisahkan fakta, dugaan, keputusan, dan bukti pemulihan.",
+    first: "Tentukan apa yang benar-benar diketahui",
+    a: "Dua laporan peserta memberi alasan untuk bertindak. Laporan itu belum menjelaskan siapa pengirim sebenarnya, bagaimana pesan terkirim, atau berapa orang yang menerimanya. Catat laporan secara terpisah agar dua orang yang meneruskan pesan yang sama tidak otomatis dihitung sebagai dua kejadian berbeda.",
+    b: "Satu orang mengoordinasikan respons, satu orang mencatat keputusan, dan satu orang menangani komunikasi peserta. Pada tim kecil, seseorang dapat menjalankan dua peran selama pembagiannya jelas. Simpan catatan dalam ruang terbatas dan rujuk pada prosedur kampus untuk penanganan informasi sensitif.",
+    second: "Berkomunikasi saat penyebab belum jelas",
+    c: "Pesan awal dapat memuat apa yang diketahui, tindakan yang disarankan, dan kapan kabar berikutnya akan diberikan. Hindari menyebut pelaku atau jumlah korban tanpa konfirmasi. Informasi yang keliru bisa memperburuk kebingungan saat peserta sedang mencoba menentukan apa yang harus dilakukan.",
+    d: "Sebelum mengumumkan pemulihan, minta pemilik layanan dan pengelola TI menyepakati pemeriksaan yang diperlukan. Pastikan akun kembali bisa digunakan sesuai tugas dan pesan resmi dapat diterima. Tentukan siapa yang tetap memantau laporan lanjutan. Tutup kejadian dengan satu tindakan perbaikan yang ada pemilik dan tenggatnya.",
+    solution:
+      "08.10 WIB — Dua peserta melaporkan pesan yang tidak dikenali. Dampak yang mungkin terjadi adalah peserta mengikuti instruksi keliru. 08.15 — Koordinator menghubungi TI kampus dan menyiapkan pemberitahuan terpisah. Pemulihan dinilai dari konfirmasi pemilik akun, pemeriksaan pengaturan bersama petugas, dan uji pengiriman internal. Tindak lanjut minggu ini adalah memperbarui daftar kontak darurat.",
+  },
+];

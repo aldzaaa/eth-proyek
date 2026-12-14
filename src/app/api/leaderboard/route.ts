@@ -30,7 +30,7 @@ export async function GET() {
     const users = await db.user.findMany({
       where: {
         status: "ACTIVE",
-        isAdmin: false,
+        isAdmin: false,editorRole:null,
       },
       select: {
         id: true,

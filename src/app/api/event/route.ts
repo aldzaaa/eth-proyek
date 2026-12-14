@@ -28,7 +28,7 @@ export async function GET() {
 
     if (!config) {
       return NextResponse.json({
-        title: "ETH-0 Flag Hunt 2026",
+        configured:false,title: "Belum ada jadwal",
         flagPrefix: "ETH0{",
         rateLimitSec: 5,
         startAt: nowIso,

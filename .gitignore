@@ -64,6 +64,7 @@ prisma/*.sqlite*
 # database dumps and backups
 *.sql
 !prisma/migrations/**/*.sql
+!prisma/mysql-migrations/**/*.sql
 *.dump
 *.bak
 *.backup

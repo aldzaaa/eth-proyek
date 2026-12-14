@@ -6,12 +6,16 @@ Website komunitas ETH-0 dan arena Capture The Flag (CTF) dalam satu aplikasi. Ha
 
 - Halaman komunitas dan arena sudah menyatu. Beranda ada di `/`; arena ada di `/arena`.
 - Admin dapat membuat dan mengedit soal, mengatur kategori dan event, lalu menerbitkan soal yang awalnya berstatus privat.
-- Foto anggota dan galeri belum diisi. Foto yang disetujui akan ditambahkan ke berkas proyek ketika tersedia.
+- Redaksi di `/admin/community` mengelola pengurus, foto, kegiatan, artikel, penerimaan anggota, dan prestasi. Lihat [panduan redaksi](docs/community.md).
 - Arena membutuhkan MySQL. Tanpa database, halaman komunitas tetap tampil, tetapi data event, login, soal, dan skor tidak tersedia.
 
 ## Teknologi
 
 Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, Prisma 6, MySQL, dan JWT melalui `jose`.
+
+## Migrasi MySQL
+
+Prisma menggunakan `prisma/mysql-migrations`. Riwayat di `prisma/migrations` adalah arsip SQLite. Langkah instalasi di bawah untuk database baru. Jika MySQL sudah berisi tabel lama, cadangkan dan bandingkan skema dengan migrasi dasar sebelum menandainya sebagai diterapkan. Jangan menjalankan migrasi dasar pada tabel lama atau mengosongkan database.
 
 ## Jalankan di komputer lokal
 
@@ -28,7 +32,7 @@ Siapkan Node.js 20.9 atau lebih baru, npm, dan server MySQL yang dapat diakses.
 3. Terapkan migrasi ke database development dan buat Prisma Client:
 
    ```bash
-   npx prisma migrate dev
+   npx prisma migrate deploy
    npx prisma generate
    ```
 
@@ -71,7 +75,7 @@ Jangan commit `.env` atau nilai rahasia ke Git. Contoh nama variabel tersedia di
 
 Peserta masuk dengan nama pengguna. Admin masuk dengan nama pengguna dan password melalui tombol login di `/arena`. Soal baru tersimpan sebagai **privat**; admin menerbitkannya setelah memeriksa flag, poin, petunjuk, dan tautan lampiran. Soal yang sudah memiliki aktivitas peserta disembunyikan, bukan dihapus, agar riwayat tetap utuh.
 
-Foto tim dan galeri disimpan di `public/images/members/` dan `public/images/gallery/`, lalu dicatat di `src/content/community.ts`. Tidak ada unggah foto melalui panel admin. Lihat [panduan konten](docs/community.md).
+Data publik dibaca dari tabel CommunityPost. Gunakan [panduan redaksi](docs/community.md) untuk mengatur konten dan peran.
 
 ## Deploy ke Vercel
 
@@ -91,7 +95,7 @@ npm run lint
 npm run build
 ```
 
-Tes saat ini mencakup validasi input soal. Pengujian alur database dan admin memerlukan MySQL dengan data uji.
+Tes mencakup validasi soal, konten komunitas dan peran redaksi. Pengujian alur database dan admin memerlukan MySQL dengan data uji.
 
 ## Struktur dan dokumen
 

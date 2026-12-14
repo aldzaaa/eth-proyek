@@ -11,18 +11,77 @@
 @property --glow-color {
   syntax: "<color>";
   inherits: true;
-  initial-value: rgba(16, 185, 129, 0.08);
+  initial-value: rgba(220, 220, 220, 0.08);
 }
 
-.theme-switching,
-.theme-switching *,
-.theme-switching *::before,
-.theme-switching *::after {
-  transition: background-color 0.25s ease-out, border-color 0.25s ease-out,
-    color 0.25s ease-out, fill 0.25s ease-out, stroke 0.25s ease-out,
-    box-shadow 0.25s ease-out, outline-color 0.25s ease-out,
-    text-decoration-color 0.25s ease-out, --grid-line 0.25s ease-out,
-    --glow-color 0.25s ease-out !important;
+@theme inline {
+  --color-amber-100: var(--color-neutral-100);
+  --color-amber-200: var(--color-neutral-200);
+  --color-amber-300: var(--color-neutral-300);
+  --color-amber-400: var(--color-neutral-400);
+  --color-amber-50: var(--color-neutral-50);
+  --color-amber-500: var(--color-neutral-500);
+  --color-amber-600: var(--color-neutral-600);
+  --color-amber-700: var(--color-neutral-700);
+  --color-amber-800: var(--color-neutral-800);
+  --color-amber-900: var(--color-neutral-900);
+  --color-amber-950: var(--color-neutral-950);
+  --color-blue-400: var(--color-neutral-400);
+  --color-blue-500: var(--color-neutral-500);
+  --color-blue-600: var(--color-neutral-600);
+  --color-cyan-400: var(--color-neutral-400);
+  --color-cyan-500: var(--color-neutral-500);
+  --color-cyan-600: var(--color-neutral-600);
+  --color-cyan-700: var(--color-neutral-700);
+  --color-emerald-100: var(--color-neutral-100);
+  --color-emerald-200: var(--color-neutral-200);
+  --color-emerald-300: var(--color-neutral-300);
+  --color-emerald-400: var(--color-neutral-400);
+  --color-emerald-50: var(--color-neutral-50);
+  --color-emerald-500: var(--color-neutral-500);
+  --color-emerald-600: var(--color-neutral-600);
+  --color-emerald-700: var(--color-neutral-700);
+  --color-emerald-800: var(--color-neutral-800);
+  --color-emerald-900: var(--color-neutral-900);
+  --color-emerald-950: var(--color-neutral-950);
+  --color-orange-400: var(--color-neutral-400);
+  --color-orange-600: var(--color-neutral-600);
+  --color-purple-400: var(--color-neutral-400);
+  --color-purple-500: var(--color-neutral-500);
+  --color-purple-700: var(--color-neutral-700);
+  --color-red-100: var(--color-neutral-100);
+  --color-red-200: var(--color-neutral-200);
+  --color-red-300: var(--color-neutral-300);
+  --color-red-400: var(--color-neutral-400);
+  --color-red-50: var(--color-neutral-50);
+  --color-red-500: var(--color-neutral-500);
+  --color-red-600: var(--color-neutral-600);
+  --color-red-700: var(--color-neutral-700);
+  --color-red-800: var(--color-neutral-800);
+  --color-red-900: var(--color-neutral-900);
+  --color-red-950: var(--color-neutral-950);
+  --color-rose-100: var(--color-neutral-100);
+  --color-rose-300: var(--color-neutral-300);
+  --color-rose-400: var(--color-neutral-400);
+  --color-rose-50: var(--color-neutral-50);
+  --color-rose-500: var(--color-neutral-500);
+  --color-rose-600: var(--color-neutral-600);
+  --color-rose-700: var(--color-neutral-700);
+  --color-rose-950: var(--color-neutral-950);
+  --color-sky-400: var(--color-neutral-400);
+  --color-sky-500: var(--color-neutral-500);
+  --color-sky-700: var(--color-neutral-700);
+  --color-zinc-100: var(--color-neutral-100);
+  --color-zinc-200: var(--color-neutral-200);
+  --color-zinc-300: var(--color-neutral-300);
+  --color-zinc-400: var(--color-neutral-400);
+  --color-zinc-50: var(--color-neutral-50);
+  --color-zinc-500: var(--color-neutral-500);
+  --color-zinc-600: var(--color-neutral-600);
+  --color-zinc-700: var(--color-neutral-700);
+  --color-zinc-800: var(--color-neutral-800);
+  --color-zinc-900: var(--color-neutral-900);
+  --color-zinc-950: var(--color-neutral-950);
 }
 
 @layer base {
@@ -30,12 +89,13 @@
     --font-geist-sans: "Inter Variable";
     --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --background: #fafafa;
-    --foreground: #09090b;
+    --foreground: #000000;
   }
 
   .dark {
-    --background: #050505;
-    --foreground: #f4f4f5;
+    color-scheme: dark;
+    --background: #000;
+    --foreground: #f4f4f4;
   }
 
   html {
@@ -67,20 +127,20 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #71717a;
+  background: #717171;
   border-radius: 4px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #3f3f46;
+  background: #3f3f3f;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #cccccc;
 }
 
 .dark ::-webkit-scrollbar-thumb:hover {
-  background: #10b981;
+  background: #cccccc;
 }
 
 .font-mono-tech {
@@ -100,10 +160,10 @@
 }
 
 .bg-radial-gradient {
-  --glow-color: rgba(16, 185, 129, 0.08);
+  --glow-color: rgba(220, 220, 220, 0.08);
   background: radial-gradient(ellipse 60% 50% at 50% 0%, var(--glow-color) 0%, rgba(0, 0, 0, 0) 100%);
 }
 
 .dark .bg-radial-gradient {
-  --glow-color: rgba(16, 185, 129, 0.06);
+  --glow-color: rgba(220, 220, 220, 0.06);
 }

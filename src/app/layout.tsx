@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: { default: "ETH-0 | Komunitas Keamanan Siber", template: "%s | ETH-0" },
-  description: "Komunitas belajar keamanan siber dan arena CTF ETH-0.",
+  description: "Ethernet-0, komunitas jaringan dan keamanan siber Teknik Informatika UIN Maliki Malang sejak 2009. Study Club, IT Incubation, dan arena CTF.",
 };
 
 export default function RootLayout({
@@ -17,26 +17,8 @@ export default function RootLayout({
     <html
       lang="id"
       className="h-full antialiased dark"
-      suppressHydrationWarning
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                const savedTheme = localStorage.getItem('eth0_theme');
-                if (savedTheme === 'light') {
-                  document.documentElement.classList.remove('dark');
-                  document.documentElement.classList.add('light');
-                } else {
-                  document.documentElement.classList.add('dark');
-                }
-              } catch (e) {}
-            `,
-          }}
-        />
-      </head>
-      <body className="min-h-full flex flex-col bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 font-sans selection:bg-emerald-500/30 selection:text-emerald-400">
+      <body className="min-h-full flex flex-col bg-zinc-50 dark:bg-black text-zinc-900 dark:text-zinc-100 font-sans selection:bg-white selection:text-black">
         {children}
       </body>
     </html>

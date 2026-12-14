@@ -39,6 +39,7 @@ model Company {
 }
 
 model User {
+  editorRole   String?      @db.VarChar(32)
   id           String       @id @default(cuid())
   username     String       @unique
   passwordHash String?
@@ -168,4 +169,18 @@ model EventConfig {
   isFrozen     Boolean  @default(false)
   isPaused     Boolean  @default(false)
   updatedAt    DateTime @updatedAt
+}
+
+model CommunityPost {
+  id        Int      @id @default(autoincrement())
+  kind      String   @db.VarChar(32)
+  title     String
+  label     String   @default("")
+  body      String   @db.Text
+  link      String   @default("") @db.VarChar(1000)
+  image     String?  @db.MediumText
+  published Boolean  @default(false)
+  updatedAt DateTime @updatedAt
+
+  @@index([published, kind])
 }

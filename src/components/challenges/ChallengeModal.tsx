@@ -109,7 +109,7 @@ export default function ChallengeModal({
               particleCount: 100,
               spread: 80,
               origin: { y: 0.6 },
-              colors: ["#e11d48", "#be123c", "#881337", "#ffffff", "#fbbf24"],
+              colors: ["#eeeeee", "#cccccc", "#666666", "#ffffff", "#999999"],
               disableForReducedMotion: true,
             })
           );
@@ -119,7 +119,7 @@ export default function ChallengeModal({
               particleCount: 80,
               spread: 70,
               origin: { y: 0.6 },
-              colors: ["#10b981", "#f59e0b", "#fafafa", "#71717a"],
+              colors: ["#cccccc", "#aaaaaa", "#fafafa", "#717171"],
               disableForReducedMotion: true,
             })
           );

@@ -1,0 +1,599 @@
+.community {
+  --accent: #ededed;
+  --night-border: #292929;
+  --rule: 1px solid #303030;
+  background: #000000;
+  color: #fafafa;
+  overflow-wrap: anywhere;
+}
+.community .site-header,
+.community .mobile-nav,
+.community .site-footer {
+  background: #000000f5;
+}
+.community .nav-cta,
+.community .menu-toggle,
+.community .cmd {
+  border-radius: 4px;
+  border: var(--rule);
+  white-space: nowrap;
+}
+.community .cmd {
+  padding: 6px 11px;
+  color: #ddd;
+  font: 13px monospace;
+}
+.community .nav-cta {
+  background: #fafafa;
+  color: #000000;
+}
+.community .nav-cta:hover,
+.community .go:hover {
+  background: #c9c9c9;
+  color: #000000;
+}
+.community .wrap,
+.community .container {
+  width: min(88%, 1280px);
+  margin: auto;
+}
+.community .editorial :is(section, details, a) {
+  scroll-margin-top: 100px;
+}
+.community .editorial small,
+.community .strip,
+.community .popup small {
+  display: block;
+  font: 600 12px/1.5 var(--font-geist-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  color: #cccccc;
+}
+.community .editorial p {
+  font-size: clamp(1rem, 1.4vw, 1.18rem);
+  line-height: 1.75;
+  color: #bfbfbf;
+  max-width: 66ch;
+  margin: 20px 0;
+  white-space: pre-line;
+}
+.community .cover {
+  position: relative;
+  display: grid;
+  grid-template-columns: 55% 45%;
+  align-items: center;
+  min-height: min(820px, calc(100svh - 112px));
+  padding: 6vw 0 8vw;
+  isolation: isolate;
+}
+.community .cover i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: currentColor;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.community .cover h1,
+.community .sub h1 {
+  font:
+    700 clamp(4rem, 10.6vw, 154px)/0.86 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.065em;
+  margin: 32px 0;
+}
+.community .cover h1 {
+  font-size: min(9.75vw, 140px);
+}
+.community .editorial b {
+  color: #aaaaaa;
+}
+.community .cover p {
+  max-width: 45ch;
+}
+.community .actions,
+.community .filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 30px;
+  margin: 26px 0;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.community .go {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: #fafafa;
+  color: #000000;
+  padding: 13px 20px;
+  border-radius: 3px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  transition: 0.22s;
+}
+.community .go span {
+  transition: transform 0.25s;
+}
+.community .go:hover span {
+  transform: translate(3px, -3px);
+}
+.community .strip {
+  position: absolute;
+  bottom: 26px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  color: #a9a9a9;
+  font-size: 11px;
+}
+.community .sculpt {
+  position: relative;
+  aspect-ratio: 1;
+  perspective: 750px;
+  z-index: -1;
+  background:
+    radial-gradient(closest-side, #66666644, transparent),
+    linear-gradient(#ffffff0a 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff0a 1px, transparent 1px);
+  background-size:
+    auto,
+    10% 10%,
+    10% 10%;
+}
+.community .sculpt svg {
+  width: 100%;
+  filter: drop-shadow(0 30px 26px #0009);
+  animation: floatmark 10s ease-in-out infinite;
+}
+.community .sculpt span {
+  position: absolute;
+  right: 0;
+  bottom: 4%;
+  color: #a9a9a9;
+  font: 11px monospace;
+}
+.community .orbit,
+.community .orbit:after {
+  position: absolute;
+  inset: 5%;
+  border: 1px dashed #ffffff32;
+  border-radius: 50%;
+  animation: turn 75s linear infinite;
+}
+.community .orbit:after {
+  content: "";
+  inset: 9%;
+  border-style: solid;
+}
+.community .orbit:before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -5px;
+  width: 9px;
+  height: 9px;
+  background: #ffffff;
+  box-shadow: 0 0 18px white;
+  border-radius: 50%;
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes floatmark {
+  0%,
+  100% {
+    transform: rotateY(-13deg) rotateX(9deg) translateY(1%);
+  }
+  50% {
+    transform: rotateY(16deg) rotateX(-9deg) translateY(-3%);
+  }
+}
+.community .ribbon {
+  background: #0c0c0c;
+  border-block: 1px solid #303030;
+  overflow: hidden;
+  display: flex;
+  color: #eeeeee;
+  font:
+    700 17px "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: 0.04em;
+  padding: 13px 0;
+  white-space: nowrap;
+}
+.community .ribbon span {
+  flex: none;
+  animation: ticker 32s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.community .band,
+.community .sub,
+.community .arenaBand {
+  padding-block: clamp(60px, 7vw, 116px);
+  border-bottom: var(--rule);
+}
+.community .editorial h2 {
+  font-size: clamp(2.6rem, 5.8vw, 84px);
+  max-width: 21ch;
+  margin: 20px 0 42px;
+  font-weight: 680;
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.community .editorial h3,
+.community .popup h3 {
+  font-size: clamp(1.55rem, 2.6vw, 2.8rem);
+  font-weight: 650;
+  margin: 16px 0;
+}
+.community .numbers,
+.community .pair,
+.community .tiles,
+.community .layers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+}
+.community .pair article {
+  border-top: 2px solid #c9c9c9;
+  background: #121212;
+  padding: clamp(20px, 3vw, 50px);
+  height: 100%;
+}
+.community .pair + .go,
+.community .tiles + .go,
+.community .layers + .go,
+.community .program + .go {
+  margin-top: 30px;
+}
+.community .wide {
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: cover;
+}
+.community .numbers,
+.community .tiles {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.community .numbers {
+  padding: 48px 0;
+  border-bottom: var(--rule);
+}
+.community .numbers strong {
+  font:
+    650 clamp(2.3rem, 6vw, 6rem) "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.07em;
+}
+.community .program,
+.community .lineitem {
+  display: block;
+  border-top: var(--rule);
+}
+.community .program summary,
+.community .lineitem,
+.community .layers a {
+  display: flex;
+  gap: 4vw;
+  align-items: center;
+  font:
+    600 clamp(1.25rem, 2.6vw, 2.4rem)/1.2 "Space Grotesk Variable",
+    sans-serif;
+  letter-spacing: -0.04em;
+  padding: 24px 0;
+  cursor: pointer;
+}
+.community .program summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.community .program[open] summary:after {
+  content: "−";
+}
+.community .program[open] summary,
+.community .program summary:hover,
+.community .lineitem:hover,
+.community .tile:hover h3,
+.community .layers a:hover {
+  color: #ffffff;
+}
+.community .program p {
+  margin: 0 0 36px;
+}
+.community .layers a {
+  background: linear-gradient(122deg, #202020, #161616);
+  padding: 32px;
+  justify-content: space-between;
+}
+.community .tile {
+  display: block;
+  text-align: left;
+  width: 100%;
+  overflow: hidden;
+}
+.community .tile img {
+  width: 100%;
+  aspect-ratio: 1.4;
+  object-fit: cover;
+  transition: 0.4s;
+  filter: saturate(0.8);
+}
+.community .tile:hover img {
+  transform: scale(1.025);
+  filter: none;
+}
+.community .tile small {
+  margin-top: 22px;
+}
+.community .tile p {
+  font-size: 1rem;
+}
+.community .arenaBand {
+  padding-inline: 5%;
+  background:
+    repeating-linear-gradient(0deg, #cccccc09 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 80% 60%, #262626, #101010 48%, #050505);
+}
+.community .arenaBand h2,
+.community .arenaBand small {
+  color: #ffffff;
+}
+.community .arenaBand h2 {
+  font-size: clamp(3rem, 8vw, 112px);
+}
+.community .term {
+  max-width: 650px;
+  color: #dddddd;
+  font: 14px/2 monospace;
+  padding: 16px;
+  background: #090909;
+  border: 1px solid #505050;
+}
+.community .term output {
+  display: block;
+  color: #cacaca;
+}
+.community .term input {
+  width: 45%;
+  background: transparent;
+}
+.community .term button {
+  float: right;
+}
+.community .filters button,
+.community .filters select {
+  padding: 9px 14px;
+  background: #181818;
+  color: white;
+  border: var(--rule);
+}
+.community .filters button[aria-pressed="true"] {
+  background: #fafafa;
+  color: black;
+}
+.community .popup {
+  margin: auto;
+  max-height: 90dvh;
+  width: min(92vw, 640px);
+  background: #111111;
+  color: #fff;
+  border: var(--rule);
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+.community .popup::backdrop {
+  background: #000c;
+}
+.community .popup .lineitem {
+  font-size: 1.2rem;
+  padding: 13px 0;
+}
+.community .popup input {
+  padding: 14px;
+  width: 100%;
+  background: #242424;
+  margin-bottom: 18px;
+}
+.community .closex {
+  float: right;
+  color: #eeeeee;
+}
+.community .photo {
+  width: min(95vw, 1100px);
+}
+.community .photo img {
+  width: 100%;
+  max-height: 60vh;
+  object-fit: contain;
+  margin-block: 22px;
+}
+.community .sub {
+  min-height: 65vh;
+}
+.community .sub h1 {
+  font-size: clamp(3.45rem, 7.6vw, 110px);
+  line-height: 1;
+  margin-bottom: 50px;
+  letter-spacing: -0.065em;
+}
+.community .sub > .pair,
+.community .sub > .tiles {
+  margin-block: 36px;
+}
+@media (max-width: 1060px) {
+  .community .cmd {
+    margin-left: auto;
+  }
+  .community .nav-cta {
+    margin: 0;
+  }
+  .community .cover {
+    min-height: 620px;
+  }
+  .community .tiles {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  .community .wrap,
+  .community .container {
+    width: 90%;
+  }
+  .community .nav-row {
+    height: 64px;
+    gap: 10px;
+  }
+  .community .brand {
+    font-size: 1.15rem;
+    gap: 4px;
+  }
+  .community .nav-cta {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .community .cmd span,
+  .community .strip span,
+  .community .sculpt span {
+    display: none;
+  }
+  .community .cmd {
+    font-size: 20px;
+    padding: 3px 8px;
+  }
+  .community .mobile-nav {
+    max-height: 80dvh;
+    overflow: auto;
+  }
+  .community .cover {
+    grid-template-columns: 1fr;
+    padding: 52px 0 35px;
+  }
+  .community .cover h1 {
+    font-size: 18vw;
+    margin: 22px 0;
+  }
+  .community .sculpt {
+    width: min(72vw, 340px);
+    margin: auto;
+  }
+  .community .strip {
+    justify-content: end;
+    bottom: 13px;
+  }
+  .community .numbers {
+    gap: 10px;
+    padding: 28px 0;
+  }
+  .community .numbers small {
+    font-size: 10px;
+  }
+  .community .pair,
+  .community .tiles,
+  .community .layers {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .community .filters {
+    gap: 8px;
+  }
+  .community .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+  .community .footer-main > div:first-child {
+    grid-column: 1/-1;
+  }
+  .community .footer-bottom {
+    flex-wrap: wrap;
+  }
+  .community .editorial h2 {
+    margin-bottom: 25px;
+  }
+  .community .actions {
+    gap: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .community *,
+  .community *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.community .netmap {
+  margin-top: 38px;
+  padding: 40px 2%;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+  background:
+    linear-gradient(20deg, transparent 49.8%, #e2e2e238 50%, transparent 50.2%),
+    linear-gradient(
+      -20deg,
+      transparent 49.8%,
+      #e2e2e238 50%,
+      transparent 50.2%
+    ),
+    radial-gradient(ellipse at center, #282828, transparent 65%);
+  text-align: center;
+}
+.community .netmap a {
+  padding: 14px 2px;
+  letter-spacing: -0.02em;
+  background: #171717;
+  border: var(--rule);
+  font-weight: 700;
+  border-radius: 30px;
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+}
+.community .netmap a:nth-child(even) {
+  grid-column: 3;
+}
+.community .netmap a:nth-child(3),
+.community .netmap a:nth-child(4) {
+  grid-row: 3;
+}
+.community .netmap a:last-child {
+  grid-area: 2/2;
+  background: #f4f4f4;
+  color: black;
+}
+.community .netmap a:hover {
+  background: #ededed;
+  color: black;
+}
+.community .memberpass {
+  padding: 24px;
+  border: var(--rule);
+  border-radius: 16px;
+  background: linear-gradient(120deg, #101010 55%, #343434);
+}
+.community .memberpass strong {
+  font-family: monospace;
+  letter-spacing: 0.15em;
+}
+
+.community .tile.portrait img {
+  aspect-ratio: 3 / 4;
+  object-position: center 35%;
+  background: #141414;
+}
+.community .tile.portrait h3 {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+}
+.community .popup.photo img {
+  height: auto;
+}

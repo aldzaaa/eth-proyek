@@ -1,0 +1,1 @@
+ALTER TABLE `User` ADD COLUMN `editorRole` VARCHAR(32) NULL;
